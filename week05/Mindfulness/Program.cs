@@ -1,3 +1,9 @@
+
+
+// I added colors to the program and made sure
+// all prompts and questions are used before repeating.
+
+
 using System;
 
 class Program
@@ -14,12 +20,29 @@ class Program
         {
             Console.Clear();
 
+            Console.ForegroundColor = ConsoleColor.Cyan;
+
+            Console.WriteLine("====================================");
+            Console.WriteLine("          MINDFUL MOMENTS");
+            Console.WriteLine("====================================");
+            Console.WriteLine();
             Console.WriteLine("Menu Options:");
+
+            Console.ResetColor();
+
+            Console.WriteLine();
             Console.WriteLine("  1. Start breathing activity");
+            Console.WriteLine();
             Console.WriteLine("  2. Start reflecting activity");
+            Console.WriteLine();
             Console.WriteLine("  3. Start listing activity");
+            Console.WriteLine();
             Console.WriteLine("  4. Quit");
+            Console.WriteLine();
+
+            Console.ForegroundColor = ConsoleColor.Cyan;
             Console.Write("Select a choice from the menu: ");
+            Console.ResetColor();
 
             choice = Console.ReadLine();
 

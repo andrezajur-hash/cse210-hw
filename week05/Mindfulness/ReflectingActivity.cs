@@ -21,6 +21,9 @@ public class ReflectingActivity : Activity
         "How can you keep this experience in mind in the future?"
     };
 
+    private List<string> _availableQuestions = new List<string>();
+    private List<string> _availablePrompts = new List<string>();
+
     public ReflectingActivity() : base(
         "Reflecting Activity",
         "This activity will help you reflect on times in your life when you have shown strength and resilience. This will help you recognize the power you have and how you can use it in other aspects of your life.")
@@ -29,59 +32,78 @@ public class ReflectingActivity : Activity
 
     public string GetRandomPrompt()
     {
+        if (_availablePrompts.Count == 0)
+        {
+            _availablePrompts = new List<string>(_prompts);
+        }
+
         Random random = new Random();
 
-        int index = random.Next(_prompts.Count);
+        int index = random.Next(_availablePrompts.Count);
 
-        return _prompts[index];
+        string prompt = _availablePrompts[index];
+
+        _availablePrompts.RemoveAt(index);
+
+        return prompt;
     }
 
     public string GetRandomQuestion()
     {
+        if (_availableQuestions.Count == 0)
+        {
+            _availableQuestions = new List<string>(_questions);
+        }
+
         Random random = new Random();
-        int index = random.Next(_questions.Count);
-        return _questions[index];
+
+        int index = random.Next(_availableQuestions.Count);
+
+        string question = _availableQuestions[index];
+
+        _availableQuestions.RemoveAt(index);
+
+        return question;
     }
 
     public void Run()
-{
-    DisplayStartingMessage();
-
-    string prompt = GetRandomPrompt();
-
-    Console.WriteLine("Consider the following prompt:");
-    Console.WriteLine();
-    Console.WriteLine($"--- {prompt} ---");
-
-    Console.WriteLine();
-    Console.WriteLine("When you have something in mind, press Enter to continue.");
-    Console.ReadLine();
-
-    Console.WriteLine();
-    Console.WriteLine("Now ponder on each of the following questions.");
-    Console.Write("You may begin in: ");
-
-    ShowCountDown(5);
-
-    Console.Clear();
-
-    int duration = GetDuration();
-
-    DateTime startTime = DateTime.Now;
-    DateTime endTime = startTime.AddSeconds(duration);
-
-    while (DateTime.Now < endTime)
     {
-        string question = GetRandomQuestion();
+        DisplayStartingMessage();
 
-        Console.Write($"> {question} ");
+        string prompt = GetRandomPrompt();
 
-        ShowSpinner(5);
+        Console.WriteLine("Consider the following prompt:");
+        Console.WriteLine();
+        Console.WriteLine($"--- {prompt} ---");
 
         Console.WriteLine();
+        Console.WriteLine("When you have something in mind, press Enter to continue.");
+        Console.ReadLine();
+
+        Console.WriteLine();
+        Console.WriteLine("Now ponder on each of the following questions.");
+        Console.Write("You may begin in: ");
+
+        ShowCountDown(5);
+
+        Console.Clear();
+
+        int duration = GetDuration();
+
+        DateTime startTime = DateTime.Now;
+        DateTime endTime = startTime.AddSeconds(duration);
+
+        while (DateTime.Now < endTime)
+        {
+            string question = GetRandomQuestion();
+
+            Console.Write($"> {question} ");
+
+            ShowSpinner(5);
+
+            Console.WriteLine();
+        }
+
+        DisplayEndingMessage();
     }
-
-    DisplayEndingMessage();
-}
-
 }

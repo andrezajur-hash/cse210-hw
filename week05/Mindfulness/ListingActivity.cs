@@ -9,6 +9,8 @@ public class ListingActivity : Activity
         "Who are some of your personal heroes?"
     };
 
+    private List<string> _availablePrompts = new List<string>();
+
     public ListingActivity() : base(
         "Listing Activity",
         "This activity will help you reflect on the good things in your life by having you list as many things as you can in a certain area.")
@@ -16,53 +18,62 @@ public class ListingActivity : Activity
     }
 
     public string GetRandomPrompt()
-{
-    Random random = new Random();
-
-    int index = random.Next(_prompts.Count);
-
-    return _prompts[index];
-}
-
-public List<string> GetListFromUser()
-{
-    List<string> responses = new List<string>();
-
-    int duration = GetDuration();
-
-    DateTime startTime = DateTime.Now;
-    DateTime endTime = startTime.AddSeconds(duration);
-
-    while (DateTime.Now < endTime)
     {
-        Console.Write("> ");
+        if (_availablePrompts.Count == 0)
+        {
+            _availablePrompts = new List<string>(_prompts);
+        }
 
-        string response = Console.ReadLine();
+        Random random = new Random();
 
-        responses.Add(response);
+        int index = random.Next(_availablePrompts.Count);
+
+        string prompt = _availablePrompts[index];
+
+        _availablePrompts.RemoveAt(index);
+
+        return prompt;
     }
 
-    return responses;
-}
+    public List<string> GetListFromUser()
+    {
+        List<string> responses = new List<string>();
 
-public void Run()
-{
-    DisplayStartingMessage();
+        int duration = GetDuration();
 
-    string prompt = GetRandomPrompt();
+        DateTime startTime = DateTime.Now;
+        DateTime endTime = startTime.AddSeconds(duration);
 
-    Console.WriteLine("List as many responses as you can to the following prompt:");
-    Console.WriteLine($"--- {prompt} ---");
+        while (DateTime.Now < endTime)
+        {
+            Console.Write("> ");
 
-    Console.Write("You may begin in: ");
-    ShowCountDown(5);
+            string response = Console.ReadLine();
 
-    Console.WriteLine();
+            responses.Add(response);
+        }
 
-    List<string> items = GetListFromUser();
+        return responses;
+    }
 
-    Console.WriteLine($"You listed {items.Count} items!");
+    public void Run()
+    {
+        DisplayStartingMessage();
 
-    DisplayEndingMessage();
-}
+        string prompt = GetRandomPrompt();
+
+        Console.WriteLine("List as many responses as you can to the following prompt:");
+        Console.WriteLine($"--- {prompt} ---");
+
+        Console.Write("You may begin in: ");
+        ShowCountDown(5);
+
+        Console.WriteLine();
+
+        List<string> items = GetListFromUser();
+
+        Console.WriteLine($"You listed {items.Count} items!");
+
+        DisplayEndingMessage();
+    }
 }

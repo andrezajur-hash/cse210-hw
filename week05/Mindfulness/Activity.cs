@@ -19,7 +19,13 @@ public class Activity
     {
         Console.Clear();
 
+        Console.ForegroundColor = ConsoleColor.Cyan;
+
+        Console.WriteLine("====================================");
         Console.WriteLine($"Welcome to the {_name}.");
+        Console.WriteLine("====================================");
+
+        Console.ResetColor();
         Console.WriteLine();
         Console.WriteLine(_description);
         Console.WriteLine();
